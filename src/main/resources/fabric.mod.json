@@ -3,12 +3,13 @@
   "id": "bookrandom",
   "version": "1.0.0",
   "name": "Book Random",
-  "description": "Random 102-character books, like the Library of Babel.",
+  "description": "Left click gives a random 100-character book, like the Library of Babel.",
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": ["bookrandom.BookRandomMod"]
   },
+  "mixins": ["bookrandom.mixins.json"],
   "depends": {
     "fabricloader": "*",
     "minecraft": "*"
