@@ -7,6 +7,8 @@ import java.util.UUID;
 
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.CompoundTag;
@@ -14,6 +16,8 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.text.LiteralText;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.registry.Registry;
 
 public class BookRandomMod implements ModInitializer {
 
@@ -21,18 +25,26 @@ public class BookRandomMod implements ModInitializer {
     private static final String ALPHABET = "abcdefghijklmnopqrstuvwxyz ,.";
     // Сколько символов в книге
     private static final int LENGTH = 100;
-    // Пауза между книгами в тиках (20 тиков = 1 секунда), чтобы не засыпать инвентарь
+    // Пауза между книгами в тиках (20 тиков = 1 секунда)
     private static final int COOLDOWN_TICKS = 5;
+
+    // Предмет без своего поведения при ПКМ: вся логика на ЛКМ в миксине
+    public static final Item BOOK_RANDOM = new Item(new Item.Settings().group(ItemGroup.MISC).maxCount(1));
 
     private static final Map<UUID, Integer> LAST_GIVEN = new HashMap<>();
 
     @Override
     public void onInitialize() {
-        // ничего не нужно: всё делает миксин
+        Registry.register(Registry.ITEM, new Identifier("bookrandom", "book_random"), BOOK_RANDOM);
     }
 
     /** Вызывается на сервере при каждом взмахе рукой (ЛКМ). */
     public static void onLeftClick(PlayerEntity player) {
+        // Только если в руке Book Random
+        if (player.getMainHandStack().getItem() != BOOK_RANDOM) {
+            return;
+        }
+
         int now = player.age;
         Integer last = LAST_GIVEN.get(player.getUuid());
         if (last != null && now >= last && now - last < COOLDOWN_TICKS) {
