@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "bookrandom",
+  "version": "1.0.0",
+  "name": "Book Random",
+  "description": "Random 102-character books, like the Library of Babel.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["bookrandom.BookRandomMod"]
+  },
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "*"
+  }
+}
